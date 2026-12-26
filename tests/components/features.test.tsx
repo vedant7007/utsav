@@ -85,6 +85,18 @@ describe("BudgetPanel what-if simulator", () => {
     expect(input.closest("tr")).toHaveClass("bg-sun");
     expect(await axeViolations(container)).toEqual([]);
   });
+
+  it("highlights a row on hover and clears it when the pointer leaves", async () => {
+    const user = userEvent.setup();
+    render(
+      <BudgetPanel brief={plan.brief} budget={plan.budget} actuals={{}} onActualChange={vi.fn()} />,
+    );
+    const row = screen.getByLabelText("Actual spend on Catering").closest("tr")!;
+    await user.hover(row);
+    expect(row).toHaveClass("bg-sun");
+    await user.unhover(row);
+    expect(row).not.toHaveClass("bg-sun");
+  });
 });
 
 describe("TimelinePanel", () => {
