@@ -67,6 +67,11 @@ describe("slugify", () => {
     expect(slugify("  ---  ")).toBe("utsav");
     expect(slugify("💍", "plan")).toBe("plan");
   });
+
+  it("collapses runs of separators into a single hyphen", () => {
+    expect(slugify("Diwali - Office Party")).toBe("diwali-office-party");
+    expect(slugify("Mehendi -- Sangeet")).toBe("mehendi-sangeet");
+  });
 });
 
 describe("foldIcsLine", () => {

@@ -80,6 +80,7 @@ export function countdownLabel(daysUntil: number): string {
 export function slugify(title: string, fallback = "utsav"): string {
   const slug = title
     .replace(/[^\w-]+/g, "-")
+    .replace(/-{2,}/g, "-")
     .replace(/^-+|-+$/g, "")
     .toLowerCase();
   return slug === "" ? fallback : slug;
