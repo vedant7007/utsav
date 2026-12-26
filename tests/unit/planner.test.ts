@@ -131,6 +131,7 @@ describe("format helpers", () => {
 describe("buildIcs", () => {
   it("escapes special characters and folds long lines", () => {
     expect(escapeIcsText("a,b;c\\d\ne")).toBe("a\\,b\\;c\\\\d\\ne");
+    expect(escapeIcsText("one\rtwo\r\nthree")).toBe("one\\ntwo\\nthree");
     const folded = foldIcsLine(`SUMMARY:${"x".repeat(100)}`);
     expect(folded.split("\r\n").every((line) => new TextEncoder().encode(line).length <= 75)).toBe(
       true,
